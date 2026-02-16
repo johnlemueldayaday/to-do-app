@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="TaskFlow - Activity Feed">
+    <title>Feed - TaskFlow</title>
+    <link rel="stylesheet" href="main.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="main-app">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-small">
+                    <svg width="32" height="32" viewBox="0 0 48 48" fill="none">
+                        <rect width="48" height="48" rx="12" fill="url(#gradient2)" />
+                        <path d="M34 18L22 30L14 22" stroke="white" stroke-width="3" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        <defs>
+                            <linearGradient id="gradient2" x1="0" y1="0" x2="48" y2="48">
+                                <stop offset="0%" stop-color="#6366f1" />
+                                <stop offset="100%" stop-color="#8b5cf6" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <h2>TaskFlow</h2>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="feed.html" class="nav-item active">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M3 5H17M3 10H17M3 15H17" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" />
+                    </svg>
+                    <span>Feed</span>
+                </a>
+                <a href="tasks.html" class="nav-item">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <rect x="3" y="3" width="14" height="14" rx="2" stroke="currentColor" stroke-width="2" />
+                        <path d="M7 10L9 12L13 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                    <span>Tasks</span>
+                </a>
+                <a href="activities.html" class="nav-item">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M2 10H6L8 6L12 14L14 10H18" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <span>Activities</span>
+                </a>
+                <a href="statistics.html" class="nav-item">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <rect x="3" y="8" width="4" height="9" stroke="currentColor" stroke-width="2" />
+                        <rect x="8" y="3" width="4" height="14" stroke="currentColor" stroke-width="2" />
+                        <rect x="13" y="11" width="4" height="6" stroke="currentColor" stroke-width="2" />
+                    </svg>
+                    <span>Statistics</span>
+                </a>
+            </nav>
+
+            <div class="user-info">
+                <div class="user-avatar">
+                    <span id="userInitials">JD</span>
+                </div>
+                <div class="user-details">
+                    <div class="user-name" id="userName">John Doe</div>
+                    <button id="logoutBtn" class="logout-btn">Logout</button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="top-header">
+                <div class="header-left">
+                    <h1>Activity Feed</h1>
+                    <p>Stay connected with your productivity journey</p>
+                </div>
+                <div class="header-right">
+                </div>
+            </header>
+
+            <!-- Feed View -->
+            <div class="view-container">
+                <div class="content-grid">
+                    <!-- Left Column -->
+                    <div class="left-column">
+                        <!-- Create Post -->
+                        <div class="card create-post-card">
+                            <div class="card-header">
+                                <h3>Share your progress</h3>
+                            </div>
+                            <div class="create-post">
+                                <textarea id="postInput" placeholder="What have you accomplished today?"></textarea>
+                                <div class="post-actions">
+                                    <select id="postCategory">
+                                        <option value="achievement">Achievement</option>
+                                        <option value="task">Task</option>
+                                        <option value="activity">Activity</option>
+                                        <option value="thought">Thought</option>
+                                    </select>
+                                    <button id="sharePostBtn" class="btn-primary btn-sm">Share</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Feed Posts -->
+                        <div id="feedPosts" class="feed-posts">
+                            <!-- Posts will be dynamically added here -->
+                        </div>
+                    </div>
+
+                    <!-- Right Column -->
+                    <div class="right-column">
+                        <!-- Quick Stats -->
+                        <div class="card stats-card">
+                            <h3>Today's Overview</h3>
+                            <div class="quick-stats">
+                                <div class="stat-item">
+                                    <div class="stat-icon achievement" id="taskIcon"></div>
+                                    <div class="stat-info">
+                                        <div class="stat-value" id="todayTasks">0</div>
+                                        <div class="stat-label">Tasks Done</div>
+                                    </div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-icon activity" id="activityIcon"></div>
+                                    <div class="stat-info">
+                                        <div class="stat-value" id="todayActivities">0</div>
+                                        <div class="stat-label">Activities</div>
+                                    </div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-icon streak" id="streakIcon"></div>
+                                    <div class="stat-info">
+                                        <div class="stat-value" id="currentStreak">0</div>
+                                        <div class="stat-label">Day Streak</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Recent Activity -->
+                        <div class="card">
+                            <h3>Recent Activity</h3>
+                            <div id="recentActivityList" class="recent-activity">
+                                <!-- Recent activity will be added here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="global.js"></script>
+</body>
+
+</html>
