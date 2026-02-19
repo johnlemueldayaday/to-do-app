@@ -67,23 +67,46 @@ const Utils = {
             currentUser: AppState.currentUser,
             tasks: AppState.tasks,
             activities: AppState.activities,
-            posts: AppState.posts,
+            // posts are now saved globally
             stats: AppState.stats
         }));
     },
 
+    saveGlobalPosts() {
+        localStorage.setItem('taskFlowAllPosts', JSON.stringify(AppState.posts));
+    },
+
+    loadGlobalPosts() {
+        const data = localStorage.getItem('taskFlowAllPosts');
+        return data ? JSON.parse(data) : [];
+    },
+
     loadFromStorage() {
         if (!AppState.currentUser) return;
+
+        // Load user specific data
         const data = localStorage.getItem(`taskFlowData_${AppState.currentUser}`);
         if (data) {
             const parsed = JSON.parse(data);
             AppState.tasks = parsed.tasks || [];
             AppState.activities = parsed.activities || [];
-            AppState.posts = parsed.posts || [];
             AppState.stats = parsed.stats || AppState.stats;
         } else {
-            this.resetState();
+            AppState.stats = {
+                todayTasks: 0,
+                todayActivities: 0,
+                currentStreak: 0,
+                totalTasksCompleted: 0,
+                totalActivitiesLogged: 0,
+                totalPosts: 0,
+                totalDistance: 0,
+                totalDuration: 0,
+                longestStreak: 0
+            };
         }
+
+        // Load global posts
+        AppState.posts = this.loadGlobalPosts();
     },
 
     resetState() {
@@ -209,6 +232,10 @@ const FeedSystem = {
 
         AppState.posts.unshift(post);
         AppState.stats.totalPosts++;
+
+        // Save global posts
+        Utils.saveGlobalPosts();
+        // Save user stats
         Utils.saveToStorage();
 
         postInput.value = '';
@@ -260,7 +287,7 @@ const FeedSystem = {
         const post = AppState.posts.find(p => p.id === postId);
         if (post) {
             post.likes++;
-            Utils.saveToStorage();
+            Utils.saveGlobalPosts();
             this.renderFeed();
         }
     },

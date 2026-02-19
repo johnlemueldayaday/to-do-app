@@ -1,5 +1,9 @@
 /* ===== CSS Variables & Reset ===== */
 :root {
+    /* Logo Styles */
+    --logo-size-sidebar: 32px;
+    --logo-size-login: 64px;
+
     /* Color Palette */
     --primary: hsl(239, 84%, 67%);
     --primary-dark: hsl(243, 75%, 59%);
@@ -186,6 +190,24 @@ body::after {
     display: inline-flex;
     margin-bottom: var(--spacing-lg);
     animation: float 3s ease-in-out infinite;
+}
+
+.app-logo {
+    object-fit: contain;
+    border-radius: var(--radius-sm);
+}
+
+.sidebar-header .app-logo {
+    width: var(--logo-size-sidebar);
+    height: var(--logo-size-sidebar);
+}
+
+.login-card .app-logo {
+    width: var(--logo-size-login);
+    height: var(--logo-size-login);
+    margin-bottom: var(--spacing-md);
+    filter: drop-shadow(0 4px 6px rgba(99, 102, 241, 0.3));
+
 }
 
 @keyframes float {
